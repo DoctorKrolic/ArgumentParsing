@@ -744,14 +744,21 @@ public sealed class OptionsTypeAnalyzerTests : AnalyzerTestBase<OptionsTypeAnaly
     public async Task DoNotSuggestUsingRequiredPropertyWhenNoRequiredMemberAttribute_SeparateAttributeList()
     {
         var source = """
+            using System;
             using System.ComponentModel.DataAnnotations;
-            
+
             [OptionsType]
             class MyOptions
             {
                 [Option]
                 [Required]
                 public string Option { get; set; }
+            }
+
+            namespace System.ComponentModel.DataAnnotations
+            {
+                [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter, AllowMultiple = false)]
+                public class RequiredAttribute : Attribute;
             }
             """;
 
@@ -762,6 +769,7 @@ public sealed class OptionsTypeAnalyzerTests : AnalyzerTestBase<OptionsTypeAnaly
     public async Task DoNotSuggestUsingRequiredPropertyWhenNoRequiredMemberAttribute_SameAttributeList()
     {
         var source = """
+            using System;
             using System.ComponentModel.DataAnnotations;
 
             [OptionsType]
@@ -769,6 +777,12 @@ public sealed class OptionsTypeAnalyzerTests : AnalyzerTestBase<OptionsTypeAnaly
             {
                 [Option, Required]
                 public string Option { get; set; }
+            }
+
+            namespace System.ComponentModel.DataAnnotations
+            {
+                [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter, AllowMultiple = false)]
+                public class RequiredAttribute : Attribute;
             }
             """;
 
