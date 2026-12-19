@@ -77,7 +77,7 @@ public abstract class AnalyzerTestBase<TAnalyzer>
                 Sources =
                 {
                     source,
-                    emptyOptions
+                    emptyOptions,
                 },
                 AdditionalReferences =
                 {
@@ -88,7 +88,7 @@ public abstract class AnalyzerTestBase<TAnalyzer>
             CodeActionIndex = codeActionIndex,
             CompilerDiagnostics = compilerDiagnostics,
             LanguageVersion = languageVersion,
-            ReferenceAssemblies = referenceAssemblies ?? ReferenceAssemblies.Net.Net90,
+            ReferenceAssemblies = referenceAssemblies ?? ReferenceAssemblies.Net.Net100,
         };
 
         if (addCommonUsings && languageVersion >= LanguageVersion.CSharp10)
