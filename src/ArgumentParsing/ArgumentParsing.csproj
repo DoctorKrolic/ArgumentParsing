@@ -6,8 +6,8 @@
   </PropertyGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
-    <PackageReference Include="Microsoft.Bcl.HashCode" Version="1.1.1" />
-    <PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />
+    <PackageReference Include="Microsoft.Bcl.HashCode" />
+    <PackageReference Include="System.ComponentModel.Annotations" />
   </ItemGroup>
 
   <!-- Reference source generator without referencing the actual binary so we can be sure it is up to date when packaging this project -->
