@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path="CHANGELOG.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="LICENSE" />
+    <File Path="NuGet.config" />
+    <File Path="README.md" />
+    <File Path="Versions.props" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/ArgumentParsing.CodeFixes/ArgumentParsing.CodeFixes.csproj" />
+    <Project Path="src/ArgumentParsing.Generators/ArgumentParsing.Generators.csproj" />
+    <Project Path="src/ArgumentParsing/ArgumentParsing.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ArgumentParsing.Tests.Functional/ArgumentParsing.Tests.Functional.csproj" />
+    <Project Path="tests/ArgumentParsing.Tests.Unit/ArgumentParsing.Tests.Unit.csproj" />
+  </Folder>
+</Solution>
